@@ -555,3 +555,6 @@
 # 2026-11-28
 - Defer reacting to node enabling/disabling until a generic lifecycle mechanism for all nodes is designed. Leave hierarchy-enabled queries for that broader design.
 - Keep cancellation on behavior or Blackboard handle replacement inside Event, which owns both handles. PR #118 already aborts active work before replacement; assigning the same handle is a no-op.
+
+# 2026-11-29
+- Event::trigger() reports a behavior execution attempt. Disabled events and missing behavior or Blackboard are invalid trigger calls: log CRIMILD_LOG_ERROR and return FAILURE without changing the behavior's lifecycle state. The Tick visitor filters disabled nodes before triggering; OnTick delegates disabled-call rejection to Event so it logs once.

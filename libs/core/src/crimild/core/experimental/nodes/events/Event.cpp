@@ -43,13 +43,15 @@ void Event::setBlackboard( std::shared_ptr< Blackboard > const &blackboard )
 Event::State Event::trigger( void )
 {
    if ( !isEnabled() ) {
-      return State::SUCCESS;
+      CRIMILD_LOG_ERROR( "Cannot trigger a disabled event" );
+      return State::FAILURE;
    }
    // Pin both arguments at the root boundary, including across replacement callbacks.
    const auto behavior = m_behavior;
    const auto blackboard = m_blackboard;
    if ( behavior == nullptr ) {
-      return State::SUCCESS;
+      CRIMILD_LOG_ERROR( "Cannot trigger an event without a behavior" );
+      return State::FAILURE;
    }
    if ( blackboard == nullptr ) {
       CRIMILD_LOG_ERROR( "Cannot trigger an event behavior without a Blackboard" );

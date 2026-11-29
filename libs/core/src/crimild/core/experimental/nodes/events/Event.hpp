@@ -24,7 +24,8 @@ namespace crimild::experimental {
       inline std::shared_ptr< Blackboard > getBlackboard( void ) const { return m_blackboard; }
       void setBlackboard( std::shared_ptr< Blackboard > const &blackboard );
 
-      // Empty or disabled events are no-ops. A configured behavior requires a board.
+      // Disabled events and missing behavior/board log an error and return FAILURE.
+      // Rejected triggers leave the behavior's lifecycle state unchanged.
       // Each event executes its own behavior instance; boards may be shared.
       virtual State trigger( void );
 

@@ -5,7 +5,7 @@ using namespace crimild::experimental;
 OnTick::State OnTick::trigger( const crimild::Clock &clock )
 {
    if ( !isEnabled() ) {
-      return State::SUCCESS;
+      return Event::trigger();
    }
    const auto self = weak_from_this().lock();
    if ( const auto blackboard = getBlackboard() ) {

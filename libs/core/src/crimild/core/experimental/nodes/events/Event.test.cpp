@@ -1,6 +1,7 @@
 #include <crimild/core/experimental/nodes/events/Event.hpp>
 #include <functional>
 #include <gtest/gtest.h>
+#include <string>
 #include <vector>
 
 namespace {
@@ -47,12 +48,17 @@ namespace {
 
 }
 
-TEST( experimental_Event, empty_events_are_noops_and_get_a_default_board )
+TEST( experimental_Event, events_get_a_default_board_but_reject_missing_behavior_with_an_error )
 {
    Event event;
    EXPECT_NE( event.getBlackboard(), nullptr );
    EXPECT_EQ( event.getBehavior(), nullptr );
-   EXPECT_EQ( event.trigger(), Behavior::State::SUCCESS );
+   testing::internal::CaptureStdout();
+   const auto result = event.trigger();
+   const auto output = testing::internal::GetCapturedStdout();
+   EXPECT_EQ( result, Behavior::State::FAILURE );
+   EXPECT_NE( output.find( "E/" ), std::string::npos );
+   EXPECT_NE( output.find( "without a behavior" ), std::string::npos );
 }
 
 TEST( experimental_Event, resumes_a_running_activation_and_restarts_after_completion )
@@ -130,12 +136,17 @@ TEST( experimental_Event, clearing_members_cancels_work_and_missing_board_fails_
    event.trigger();
    event.setBehavior( nullptr );
    EXPECT_EQ( action->stops.size(), 1u );
-   EXPECT_EQ( event.trigger(), Behavior::State::SUCCESS );
+   EXPECT_EQ( event.trigger(), Behavior::State::FAILURE );
    event.setBehavior( action );
    event.trigger();
    event.setBlackboard( nullptr );
    EXPECT_EQ( action->stops.size(), 2u );
-   EXPECT_EQ( event.trigger(), Behavior::State::FAILURE );
+   testing::internal::CaptureStdout();
+   const auto result = event.trigger();
+   const auto output = testing::internal::GetCapturedStdout();
+   EXPECT_EQ( result, Behavior::State::FAILURE );
+   EXPECT_NE( output.find( "E/" ), std::string::npos );
+   EXPECT_NE( output.find( "without a Blackboard" ), std::string::npos );
    EXPECT_EQ( action->starts, 2 );
    EXPECT_EQ( action->getState(), Behavior::State::ABORTED );
 }
@@ -146,9 +157,31 @@ TEST( experimental_Event, disabled_events_do_not_start_their_behavior )
    const auto action = std::make_shared< Action >();
    event.setBehavior( action );
    event.setEnabled( false );
-   EXPECT_EQ( event.trigger(), Behavior::State::SUCCESS );
+   testing::internal::CaptureStdout();
+   const auto result = event.trigger();
+   const auto output = testing::internal::GetCapturedStdout();
+   EXPECT_EQ( result, Behavior::State::FAILURE );
+   EXPECT_NE( output.find( "E/" ), std::string::npos );
+   EXPECT_NE( output.find( "disabled event" ), std::string::npos );
    EXPECT_EQ( action->getState(), Behavior::State::READY );
    EXPECT_EQ( action->updates, 0 );
+}
+
+TEST( experimental_Event, a_disabled_trigger_does_not_finish_or_abort_running_work )
+{
+   Event event;
+   const auto action = std::make_shared< Action >();
+   event.setBehavior( action );
+   EXPECT_EQ( event.trigger(), Behavior::State::RUNNING );
+   event.setEnabled( false );
+   EXPECT_EQ( event.trigger(), Behavior::State::FAILURE );
+   EXPECT_EQ( action->getState(), Behavior::State::RUNNING );
+   EXPECT_EQ( action->updates, 1 );
+   EXPECT_TRUE( action->stops.empty() );
+   event.setEnabled( true );
+   EXPECT_EQ( event.trigger(), Behavior::State::RUNNING );
+   EXPECT_EQ( action->starts, 1 );
+   EXPECT_EQ( action->updates, 2 );
 }
 
 TEST( experimental_Event, pins_replaced_behavior_until_its_tick_returns )

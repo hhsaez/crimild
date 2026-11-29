@@ -18,7 +18,10 @@ namespace crimild::universal::systems {
    public:
       DebugGeometry3D( void ) noexcept
       {
-         attach< crimild::experimental::OnTick >()->triggered.bind( this, &DebugGeometry3D::onTick );
+         const auto onTick = attach< crimild::experimental::OnTick >();
+         // Keep the legacy signal adapter configured for Event's execution contract.
+         onTick->setBehavior( std::make_shared< crimild::experimental::behaviors::Behavior >() );
+         onTick->triggered.bind( this, &DebugGeometry3D::onTick );
       }
 
       virtual ~DebugGeometry3D( void ) noexcept = default;

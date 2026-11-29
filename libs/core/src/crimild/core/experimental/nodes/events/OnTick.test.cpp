@@ -1,6 +1,7 @@
 #include <crimild/core/experimental/nodes/events/OnTick.hpp>
 #include <crimild/core/experimental/nodes/visitors/Tick.hpp>
 #include <gtest/gtest.h>
+#include <string>
 #include <vector>
 
 namespace {
@@ -75,7 +76,12 @@ TEST( experimental_OnTick, events_without_behavior_still_publish_clock_and_notif
    OnTick event;
    int signals = 0;
    event.triggered.bind( [ & ]( const crimild::Clock & ) { ++signals; } );
-   EXPECT_EQ( event.trigger( crimild::Clock( 0.5 ) ), Behavior::State::SUCCESS );
+   testing::internal::CaptureStdout();
+   const auto result = event.trigger( crimild::Clock( 0.5 ) );
+   const auto output = testing::internal::GetCapturedStdout();
+   EXPECT_EQ( result, Behavior::State::FAILURE );
+   EXPECT_NE( output.find( "E/" ), std::string::npos );
+   EXPECT_NE( output.find( "without a behavior" ), std::string::npos );
    EXPECT_EQ( signals, 1 );
    EXPECT_DOUBLE_EQ( event.getBlackboard()->get( keys::Clock )->getDeltaTime(), 0.5 );
 }
@@ -86,9 +92,33 @@ TEST( experimental_OnTick, disabled_events_publish_nothing_and_notify_nobody )
    int signals = 0;
    event.triggered.bind( [ & ]( const crimild::Clock & ) { ++signals; } );
    event.setEnabled( false );
-   EXPECT_EQ( event.trigger( crimild::Clock( 0.5 ) ), Behavior::State::SUCCESS );
+   testing::internal::CaptureStdout();
+   const auto result = event.trigger( crimild::Clock( 0.5 ) );
+   const auto output = testing::internal::GetCapturedStdout();
+   EXPECT_EQ( result, Behavior::State::FAILURE );
+   const auto error = output.find( "E/" );
+   ASSERT_NE( error, std::string::npos );
+   EXPECT_EQ( output.find( "E/", error + 2 ), std::string::npos );
+   EXPECT_NE( output.find( "disabled event" ), std::string::npos );
    EXPECT_FALSE( event.getBlackboard()->contains( keys::Clock ) );
    EXPECT_EQ( signals, 0 );
+}
+
+TEST( experimental_OnTick, missing_board_logs_an_error_without_starting_the_behavior )
+{
+   OnTick event;
+   const auto action = std::make_shared< ReadClock >();
+   event.setBehavior( action );
+   event.setBlackboard( nullptr );
+   testing::internal::CaptureStdout();
+   const auto result = event.trigger( crimild::Clock( 0.5 ) );
+   const auto output = testing::internal::GetCapturedStdout();
+   EXPECT_EQ( result, Behavior::State::FAILURE );
+   EXPECT_NE( output.find( "E/" ), std::string::npos );
+   EXPECT_NE( output.find( "without a Blackboard" ), std::string::npos );
+   EXPECT_EQ( action->starts, 0 );
+   EXPECT_TRUE( action->deltas.empty() );
+   EXPECT_EQ( action->getState(), Behavior::State::READY );
 }
 
 TEST( experimental_OnTick, visitor_dispatches_the_clock_overload_virtually )
