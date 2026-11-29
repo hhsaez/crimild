@@ -551,3 +551,7 @@
 - Add Clock values to Blackboard and publish a Clock copy before OnTick execution. Keep the visitor-based traversal for the first integration, extract it into core TickSystem, and retain the universal SimulationSystem name as a deprecated compatibility class.
 - Keep this iteration focused on Event, OnTick, TickSystem, and tests. Other events and collision support remain separate. Future OnCollision handlers must complete synchronously with SUCCESS or FAILURE; ongoing decisions belong to the tick-driven tree initially.
 • Wire disabling, detaching, or removing event nodes to abort running behaviors in a follow-up. This PR only skips disabled nodes; automatic node lifecycle cancellation is not implemented yet.
+
+# 2026-11-28
+- Defer reacting to node enabling/disabling until a generic lifecycle mechanism for all nodes is designed. Leave hierarchy-enabled queries for that broader design.
+- Keep cancellation on behavior or Blackboard handle replacement inside Event, which owns both handles. PR #118 already aborts active work before replacement; assigning the same handle is a no-op.
