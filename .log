@@ -558,3 +558,4 @@
 
 # 2026-11-29
 - Event::trigger() reports a behavior execution attempt. Disabled events and missing behavior or Blackboard are invalid trigger calls: log CRIMILD_LOG_ERROR and return FAILURE without changing the behavior's lifecycle state. The Tick visitor filters disabled nodes before triggering; OnTick delegates disabled-call rejection to Event so it logs once.
+- Declare shared typed keys in experimental/Keys.hpp rather than an event header or Blackboard. Keep experimental::keys::Clock and its string name unchanged so producers and consumers can share the key without depending on OnTick; domain-specific key headers can follow when needed.

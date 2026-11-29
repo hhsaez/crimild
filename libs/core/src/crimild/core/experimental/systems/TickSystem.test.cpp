@@ -1,3 +1,4 @@
+#include <crimild/core/experimental/Keys.hpp>
 #include <crimild/core/experimental/nodes/events/OnTick.hpp>
 #include <crimild/core/experimental/systems/TickSystem.hpp>
 #include <gtest/gtest.h>

@@ -7,12 +7,6 @@
 
 namespace crimild::experimental {
 
-   namespace keys {
-
-      inline constexpr Key< crimild::Clock > Clock { "crimild.clock" };
-
-   }
-
    class OnTick : public Event {
    public:
       using Event::trigger;

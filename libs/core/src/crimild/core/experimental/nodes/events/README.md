@@ -20,9 +20,11 @@ when a callback replaces the event's members.
 
 `OnTick::trigger(const Clock&)` stores a Clock value under
 `crimild::experimental::keys::Clock` (`"crimild.clock"`) before executing the
-behavior. Blackboard stores and returns Clock copies using Clock's existing copy
-semantics; pointer entries retain their existing weak storage policy. Existing
-`OnTick::triggered` signal subscribers are notified after the behavior execution
+behavior. The key is declared in `<crimild/core/experimental/Keys.hpp>` so other
+producers and consumers can use it without including OnTick. Blackboard stores
+and returns Clock copies using Clock's existing copy semantics; pointer entries
+retain their existing weak storage policy. Existing `OnTick::triggered` signal
+subscribers are notified after the behavior execution
 attempt, including when no behavior is configured. The returned state describes
 the behavior execution attempt. A disabled OnTick rejects the call before Clock
 publication or signal notification and logs the error once through Event.
