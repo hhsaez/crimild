@@ -1,3 +1,5 @@
+add_subdirectory( systems )
+
 target_sources(
   crimild_universal
 

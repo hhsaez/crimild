@@ -1,11 +1,17 @@
 #include <crimild/foundation/log/Log.hpp>
 #include <crimild/universal/foundation/GLUtils.hpp>
 #include <crimild/universal/simulation/Simulation.hpp>
+#include <crimild/universal/simulation/systems/WindowSystem.hpp>
 
+using namespace crimild::experimental;
 using namespace crimild::universal::simulation;
 
-Simulation::Simulation( int argc, char **argv ) noexcept
+bool Simulation::setup( void ) noexcept
 {
+   if ( m_initialized ) {
+      return true;
+   }
+
    CRIMILD_LOG_INFO( "Initializing GLFW System" );
 
    glfwSetErrorCallback(
@@ -14,14 +20,13 @@ Simulation::Simulation( int argc, char **argv ) noexcept
       }
    );
 
-   m_initialized = false;
-
    if ( !glfwInit() ) {
-      CRIMILD_LOG_FATAL( "Cannot initialize GLFW System" );
-      return;
+      CRIMILD_LOG_ERROR( "Cannot initialize GLFW System" );
+      return false;
    }
 
    m_initialized = true;
+   return true;
 }
 
 Simulation::~Simulation( void ) noexcept
@@ -32,10 +37,19 @@ Simulation::~Simulation( void ) noexcept
    }
 }
 
-int Simulation::run( void )
+int Simulation::run( std::shared_ptr< Node > const &, Blackboard &blackboard )
 {
-   if ( !m_initialized ) {
+   if ( !setup() ) {
       return -1;
+   }
+
+   systems::WindowSystem window;
+   if ( !window.setup() ) {
+      return -1;
+   }
+
+   while ( window.update( blackboard ) ) {
+      glfwPollEvents();
    }
 
    return 0;

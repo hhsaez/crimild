@@ -559,3 +559,8 @@
 # 2026-11-29
 - Event::trigger() reports a behavior execution attempt. Disabled events and missing behavior or Blackboard are invalid trigger calls: log CRIMILD_LOG_ERROR and return FAILURE without changing the behavior's lifecycle state. The Tick visitor filters disabled nodes before triggering; OnTick delegates disabled-call rejection to Event so it logs once.
 - Declare shared typed keys in experimental/Keys.hpp rather than an event header or Blackboard. Keep experimental::keys::Clock and its string name unchanged so producers and consumers can share the key without depending on OnTick; domain-specific key headers can follow when needed.
+
+# 2026-12-15
+- Borrow Blackboard through Simulation::run() and WindowSystem::update() so the caller owns its lifetime.
+- Initialize the GLFW runtime and window in their respective setup() calls so callers can handle failure explicitly.
+- Let Simulation::run() invoke setup() so the caller can construct the initial scene with core classes before GLFW starts. Future scene loading can be triggered after the runtime is ready.
