@@ -5,7 +5,8 @@
 
 namespace crimild::universal::systems {
 
-   class SceneRunner : public crimild::experimental::systems::Runner {
+   class [[deprecated( "Use crimild::universal::simulation::Simulation" )]] SceneRunner
+      : public crimild::experimental::systems::Runner {
    public:
       SceneRunner( int argc, char **argv ) noexcept;
       virtual ~SceneRunner( void ) noexcept = default;
