@@ -15,7 +15,9 @@ namespace crimild::experimental {
 
 namespace crimild::experimental::keys {
 
+   // Requested at startup and updated with the actual window size in screen coordinates.
    inline constexpr Key< Size2i > WindowSize { "crimild.keys.window.size" };
+   // Actual framebuffer size in pixels.
    inline constexpr Key< Size2i > PresentationSize { "crimild.keys.presentation.size" };
    inline constexpr Key< Size2i > RenderSize { "crimild.keys.render.size" };
    inline constexpr Key< std::shared_ptr< Node > > Scene { "crimild.keys.scene" };

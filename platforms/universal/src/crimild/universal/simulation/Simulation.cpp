@@ -1,3 +1,4 @@
+#include <crimild/core/experimental/Blackboard.hpp>
 #include <crimild/foundation/log/Log.hpp>
 #include <crimild/universal/foundation/GLUtils.hpp>
 #include <crimild/universal/simulation/Simulation.hpp>
@@ -44,7 +45,7 @@ int Simulation::run( std::shared_ptr< Node > const &, Blackboard &blackboard )
    }
 
    systems::WindowSystem window;
-   if ( !window.setup() ) {
+   if ( !window.setup( blackboard.get( keys::WindowSize ) ) ) {
       return -1;
    }
 
