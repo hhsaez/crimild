@@ -1,9 +1,4 @@
-#include "systems/RenderSystem.hpp"
-
-#include "rendering/OpenGLMaterialBindable.hpp"
-#include "rendering/OpenGLPrimitiveBindable.hpp"
-#include "rendering/OpenGLShaderProgram.hpp"
-#include "rendering/OpenGLUnlitMaterialBindable.hpp"
+#include "RenderSystem.hpp"
 
 #include <crimild/core/Primitives/Primitive.hpp>
 #include <crimild/core/Rendering/Material.hpp>
@@ -17,6 +12,10 @@
 #include <crimild/math/Matrix4.hpp>
 #include <crimild/math/Rect.hpp>
 #include <crimild/math/ortho.hpp>
+#include <crimild/universal/rendering/OpenGLMaterialBindable.hpp>
+#include <crimild/universal/rendering/OpenGLPrimitiveBindable.hpp>
+#include <crimild/universal/rendering/OpenGLShaderProgram.hpp>
+#include <crimild/universal/rendering/OpenGLUnlitMaterialBindable.hpp>
 #include <crimild/universal/systems/DebugSystem.hpp>
 #include <memory>
 

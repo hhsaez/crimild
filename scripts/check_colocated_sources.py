@@ -8,7 +8,7 @@ from pathlib import Path
 
 from check_cmake_sources import source_calls
 
-COLOCATED_LIBRARIES = ("libs/coding", "libs/foundation", "libs/math", "libs/core")
+COLOCATED_LIBRARIES = ("libs/coding", "libs/foundation", "libs/math", "libs/core", "platforms/universal")
 # Feature tests that already existed but were deliberately not compiled before
 # the core file-layout migration. Keep them colocated without enabling them.
 UNREGISTERED_FEATURE_TESTS = {
@@ -25,6 +25,7 @@ SOURCE_TARGETS = {
     "foundation": ("crimild_foundation", "crimild_foundation_test"),
     "math": ("crimild_math", "crimild_math_test"),
     "core": ("crimild_core", "crimild_core_test"),
+    "universal": ("crimild_universal", None),
 }
 
 
@@ -40,7 +41,11 @@ def check_library(library: Path, name: str, *, require_layout=False):
     library_target, test_target = SOURCE_TARGETS[name]
     declared = {}
 
-    for directory in [src, *sorted(p for p in src.rglob("*") if p.is_dir()), library / "test"]:
+    directories = [src, *sorted(p for p in src.rglob("*") if p.is_dir())]
+    if test_target or (library / "test").is_dir():
+        directories.append(library / "test")
+
+    for directory in directories:
         cmake = directory / "CMakeLists.txt"
         if not cmake.is_file():
             errors.append(f"{directory}: missing CMakeLists.txt")
@@ -65,13 +70,17 @@ def check_library(library: Path, name: str, *, require_layout=False):
                 if source.suffix not in SOURCE_EXTENSIONS:
                     continue
                 expected_target = test_target if path.endswith(".test.cpp") or directory == library / "test" else library_target
-                if args[0].value != expected_target:
+                if expected_target is None:
+                    errors.append(f"{cmake}:{entry.line}: {path} requires a test target")
+                elif args[0].value != expected_target:
                     errors.append(f"{cmake}:{entry.line}: {path} must belong to {expected_target}")
                 if path.endswith(".test.cpp") and scope.value != "PRIVATE":
                     errors.append(f"{cmake}:{entry.line}: feature test must be PRIVATE: {path}")
                 declared[source] = declared.get(source, 0) + 1
 
-    for directory in [src, *sorted(p for p in src.rglob("*") if p.is_dir()), library / "test"]:
+    for directory in directories:
+        if not directory.is_dir():
+            continue
         for source in directory.iterdir():
             if not source.is_file() or source.suffix not in SOURCE_EXTENSIONS:
                 continue

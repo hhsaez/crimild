@@ -1,4 +1,4 @@
-#include "rendering/OpenGLIndexBufferBindable.hpp"
+#include "OpenGLIndexBufferBindable.hpp"
 
 #include <crimild/core/Rendering/IndexBuffer.hpp>
 #include <crimild/universal/foundation/GLUtils.hpp>

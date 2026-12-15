@@ -1,4 +1,4 @@
-#include "systems/GLFWInputSystem.hpp"
+#include "GLFWInputSystem.hpp"
 
 #include <crimild/foundation/log/Log.hpp>
 #include <crimild/universal/systems/DebugSystem.hpp>

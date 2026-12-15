@@ -1,7 +1,7 @@
 #ifndef CRIMILD_UNIVERSAL_RENDERING_BINDABLE_TEXTURE_
 #define CRIMILD_UNIVERSAL_RENDERING_BINDABLE_TEXTURE_
 
-#include "rendering/OpenGLBindable.hpp"
+#include "OpenGLBindable.hpp"
 
 #include <crimild/universal/foundation/GLUtils.hpp>
 

@@ -1,7 +1,7 @@
 #ifndef CRIMILD_RENDERING_BINDABLE_PRIMITIVE_
 #define CRIMILD_RENDERING_BINDABLE_PRIMITIVE_
 
-#include "rendering/OpenGLBindable.hpp"
+#include "OpenGLBindable.hpp"
 
 #include <crimild/universal/foundation/GLUtils.hpp>
 
