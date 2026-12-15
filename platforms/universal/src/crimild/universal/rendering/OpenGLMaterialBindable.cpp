@@ -1,6 +1,6 @@
-#include "rendering/OpenGLMaterialBindable.hpp"
+#include "OpenGLMaterialBindable.hpp"
 
-#include "rendering/OpenGLShaderProgram.hpp"
+#include "OpenGLShaderProgram.hpp"
 
 #include <crimild/foundation/log/Log.hpp>
 

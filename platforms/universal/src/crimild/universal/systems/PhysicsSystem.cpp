@@ -1,4 +1,4 @@
-#include "systems/PhysicsSystem.hpp"
+#include "PhysicsSystem.hpp"
 
 #include <crimild/core/experimental/nodes/3d/BoundingVolume3D.hpp>
 #include <crimild/core/experimental/nodes/visitors/Select.hpp>

@@ -2,14 +2,14 @@ crimild_trace()
 
 add_library( crimild_universal STATIC )
 
-add_subdirectory( include )
 add_subdirectory( src )
 
 target_include_directories(
   crimild_universal
 
-  PUBLIC include
-  PRIVATE src
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
+    $<INSTALL_INTERFACE:include>
 
   PRIVATE ${Crimild_SOURCE_DIR}/third-party/glfw/include
 )
@@ -35,7 +35,7 @@ target_link_libraries(
 if (APPLE)
   target_link_libraries(
     crimild_universal
-    
+
     PRIVATE "-framework OpenGL"
   )
 endif()

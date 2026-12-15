@@ -41,6 +41,10 @@ class ColocatedSourceTest(unittest.TestCase):
         (self.library / "src" / "crimild" / "CMakeLists.txt").unlink()
         self.assertTrue(any("missing CMakeLists" in e for e in self.check()))
 
+    def test_library_with_test_target_still_requires_test_directory(self):
+        (self.library / "test").rename(self.root / "moved_test")
+        self.assertTrue(any("test: missing CMakeLists.txt" in e for e in self.check()))
+
     def test_rejects_unregistered_source(self):
         (self.source / "Missing.cpp").write_text("// unregistered\n")
         self.assertTrue(any("Missing.cpp: expected exactly one" in e for e in self.check()))
@@ -78,6 +82,23 @@ class ColocatedSourceTest(unittest.TestCase):
             library = Path(temporary) / "core"
             errors = checker.check_library(library, "core", require_layout=True)
             self.assertTrue(any("required colocated source layout" in e for e in errors))
+
+    def test_universal_is_checked_without_a_test_target(self):
+        library = self.root / "platforms" / "universal"
+        self.assertTrue(any(str(library) in e for e in checker.check_repo(self.root)))
+        source = library / "src" / "crimild" / "universal"
+        source.mkdir(parents=True)
+        (library / "src" / "CMakeLists.txt").write_text("add_subdirectory(crimild)\n")
+        (source.parent / "CMakeLists.txt").write_text("add_subdirectory(universal)\n")
+        (source / "Window.hpp").write_text("// public header\n")
+        cmake = source / "CMakeLists.txt"
+        cmake.write_text("target_sources(crimild_universal PUBLIC Window.hpp)\n")
+        self.assertEqual(checker.check_library(library, "universal"), [])
+
+        (source / "Window.test.cpp").write_text("// feature test\n")
+        cmake.write_text(cmake.read_text() + "target_sources(crimild_universal PRIVATE Window.test.cpp)\n")
+        errors = checker.check_library(library, "universal")
+        self.assertTrue(any("Window.test.cpp requires a test target" in e for e in errors))
 
     def test_unregistered_shader_asset_is_rejected(self):
         (self.source / "LitShaderProgram.frag").write_text("// shader")

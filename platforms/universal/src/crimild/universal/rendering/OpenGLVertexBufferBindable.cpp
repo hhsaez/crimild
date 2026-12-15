@@ -1,4 +1,4 @@
-#include "rendering/OpenGLVertexBufferBindable.hpp"
+#include "OpenGLVertexBufferBindable.hpp"
 
 #include <crimild/core/Rendering/VertexBuffer.hpp>
 

@@ -1,6 +1,6 @@
-#include "systems/GLFWInputSystem.hpp"
-#include "systems/PhysicsSystem.hpp"
-#include "systems/RenderSystem.hpp"
+#include "GLFWInputSystem.hpp"
+#include "PhysicsSystem.hpp"
+#include "RenderSystem.hpp"
 
 #include <crimild/core/experimental/systems/TickSystem.hpp>
 #include <crimild/universal/systems/DebugSystem.hpp>

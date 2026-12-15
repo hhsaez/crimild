@@ -1,4 +1,4 @@
-#include "rendering/OpenGLTextureBindable.hpp"
+#include "OpenGLTextureBindable.hpp"
 
 #include <crimild/core/Rendering/Image.hpp>
 #include <crimild/core/Rendering/ImageView.hpp>

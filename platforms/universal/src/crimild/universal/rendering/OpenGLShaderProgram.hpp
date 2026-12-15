@@ -1,7 +1,7 @@
 #ifndef CRIMILD_UNIVERSAL_RENDERING_SHADER_PROGRAM_
 #define CRIMILD_UNIVERSAL_RENDERING_SHADER_PROGRAM_
 
-#include "rendering/OpenGLBindable.hpp"
+#include "OpenGLBindable.hpp"
 
 #include <crimild/math/ColorRGBA.hpp>
 #include <crimild/math/Matrix4.hpp>

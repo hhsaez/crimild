@@ -9,12 +9,16 @@
 
 namespace crimild {
    namespace experimental {
+
       class Node;
       class Camera3D;
+
    }
 
    namespace universal {
+
       class Bindable;
+
    }
 }
 
