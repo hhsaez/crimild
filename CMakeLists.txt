@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.28)
 
+# set the output directory for built objects.
+# This makes sure that the dynamic libraries goes into the build directory automatically.
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+
+# prevent installing to system directories. 
+set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}" CACHE INTERNAL "")
+
 # Register custom scripts
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
@@ -18,6 +26,7 @@ set( CMAKE_EXPORT_COMPILE_COMMANDS ON )
 
 # Define build options here
 option(CRIMILD_BUILD_TESTS "Build tests?" ${PROJECT_IS_TOP_LEVEL})
+option(CRIMILD_BUILD_RUNTIME "Build crimild runtime?" ${PROJECT_IS_TOP_LEVEL})
 option(CRIMILD_BUILD_EDITOR "Build crimild editor?" ${PROJECT_IS_TOP_LEVEL})
 option(CRIMILD_BUILD_PLAYER "Build crimild player?" ${PROJECT_IS_TOP_LEVEL})
 option(CRIMILD_BUILD_UNIVERSAL_PLAYER "Build crimild universal player?" ${PROJECT_IS_TOP_LEVEL})

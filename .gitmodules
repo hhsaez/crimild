@@ -39,3 +39,19 @@
 	path = third-party/imgui-node-editor
 	url = https://github.com/thedmd/imgui-node-editor.git
 	ignore = dirty
+[submodule "third-party/SDL"]
+	path = third-party/SDL
+	url = https://github.com/libsdl-org/SDL.git
+	ignore = dirty
+[submodule "third-party/SDL_image"]
+	path = third-party/SDL_image
+	url = https://github.com/libsdl-org/SDL_image.git
+	ignore = dirty
+[submodule "third-party/SDL_mixer"]
+	path = third-party/SDL_mixer
+	url = https://github.com/libsdl-org/SDL_mixer.git
+	ignore = dirty
+[submodule "third-party/SDL_ttf"]
+	path = third-party/SDL_ttf
+	url = https://github.com/libsdl-org/SDL_ttf.git
+	ignore = dirty
