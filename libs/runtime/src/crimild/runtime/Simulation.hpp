@@ -4,6 +4,11 @@
 #include <crimild/foundation/common/Named.hpp>
 #include <crimild/foundation/common/RTTI.hpp>
 #include <crimild/foundation/common/Singleton.hpp>
+#include <memory>
+
+// Forward declartions to avoid including SDL headers
+struct SDL_Window;
+struct SDL_Renderer;
 
 namespace crimild::runtime {
 
@@ -14,7 +19,7 @@ namespace crimild::runtime {
       CRIMILD_IMPLEMENT_RTTI( crimild::runtime::Simulation )
 
    public:
-      static std::unique_ptr< Simulation > create( void ) noexcept;
+      static std::shared_ptr< Simulation > create( void ) noexcept;
 
    protected:
       Simulation( void ) noexcept;
@@ -22,16 +27,29 @@ namespace crimild::runtime {
    public:
       virtual ~Simulation( void ) noexcept;
 
-      int run( void );
+      inline bool isRunning( void ) const { return m_running; }
+
+      virtual void setup( void );
+
+      virtual bool update( void );
+
+      virtual void render( void );
+
+      inline void terminate( void ) { m_running = false; }
+
+   private:
+      bool m_running = true;
+
+      SDL_Window *m_window = nullptr;
+      SDL_Renderer *m_renderer = nullptr;
    };
 
 }
 
 #define CRIMILD_SIMULATE( SimulationType )                                                               \
-   std::unique_ptr< crimild::runtime::Simulation > crimild::runtime::Simulation::create( void ) noexcept \
+   std::shared_ptr< crimild::runtime::Simulation > crimild::runtime::Simulation::create( void ) noexcept \
    {                                                                                                     \
-      auto sim = std::make_unique< SimulationType >();                                                   \
-      return sim;                                                                                        \
+      return std::make_shared< SimulationType >();                                                       \
    }
 
 #endif
