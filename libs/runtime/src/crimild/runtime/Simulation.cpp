@@ -11,8 +11,8 @@ Simulation::Simulation( void ) noexcept
 {
    CRIMILD_LOG_INFO( Version().getFullDescription() );
 
-   const uint32_t width = 400;
-   const uint32_t height = 400;
+   const uint32_t width = 1280;
+   const uint32_t height = 720;
 
    if ( !SDL_Init( SDL_INIT_VIDEO | SDL_INIT_AUDIO ) ) {
       CRIMILD_LOG_FATAL( "Failed to initialize SDL" );
