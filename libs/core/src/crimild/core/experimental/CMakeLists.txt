@@ -12,6 +12,7 @@ if ( CRIMILD_BUILD_TESTS )
   )
 endif ()
 
+add_subdirectory( entities )
 add_subdirectory( behaviors )
 add_subdirectory( nodes )
 add_subdirectory( systems )
